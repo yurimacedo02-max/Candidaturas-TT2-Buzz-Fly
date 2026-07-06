@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Candidatura - Bolsista de Treinamento Técnico II | Buzz Fly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy-900: #081e38;
+    --navy-800: #0d2b4e;
+    --navy-700: #143a64;
+    --navy-600: #1d4a7c;
+    --cyan: #2bbcd4;
+    --cyan-soft: rgba(43, 188, 212, 0.35);
+    --white: #ffffff;
+    --ink-soft: rgba(255, 255, 255, 0.78);
+    --ink-faint: rgba(255, 255, 255, 0.55);
+    --field-bg: rgba(255, 255, 255, 0.07);
+    --field-border: rgba(255, 255, 255, 0.22);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: linear-gradient(160deg, var(--navy-800) 0%, var(--navy-900) 55%, #061527 100%);
+    color: var(--white);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+  }
+
+  /* ===== Logo ===== */
+  .logo {
+    text-align: center;
+    margin-bottom: 8px;
+  }
+  .logo .wordmark {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: clamp(2.2rem, 7vw, 3rem);
+    letter-spacing: 0.28em;
+    color: var(--white);
+  }
+  .logo .fly {
+    font-family: 'Sora', sans-serif;
+    font-weight: 400;
+    font-size: 0.85rem;
+    letter-spacing: 0.45em;
+    color: var(--ink-soft);
+    vertical-align: 12px;
+    margin-left: 6px;
+  }
+  .brush {
+    display: block;
+    width: min(280px, 70%);
+    margin: 2px auto 0;
+  }
+
+  .eyebrow {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cyan);
+    margin: 40px 0 10px;
+  }
+  h1 {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.5rem, 5vw, 2rem);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .desc {
+    margin: 24px auto 0;
+    max-width: 560px;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+  .desc p + p { margin-top: 12px; }
+  .reqs {
+    margin: 20px auto 0;
+    max-width: 560px;
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    font-size: 0.93rem;
+    color: var(--ink-soft);
+  }
+  .reqs strong { color: var(--white); }
+  .reqs ul { margin: 8px 0 0 18px; }
+  .reqs li + li { margin-top: 4px; }
+
+  /* ===== Form ===== */
+  form { margin-top: 44px; }
+  .field { margin-bottom: 26px; }
+  label.q {
+    display: block;
+    font-weight: 600;
+    font-size: 0.98rem;
+    margin-bottom: 8px;
+  }
+  label.q .req { color: var(--cyan); }
+  input[type="text"] {
+    width: 100%;
+    padding: 13px 16px;
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input[type="text"]::placeholder { color: var(--ink-faint); }
+  input[type="text"]:focus,
+  input[type="file"]:focus-visible + .file-label,
+  .choice input:focus-visible + span {
+    outline: none;
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px var(--cyan-soft);
+  }
+
+  .choices { display: flex; gap: 12px; }
+  .choice {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+  }
+  .choice input {
+    position: absolute;
+    opacity: 0;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .choice span {
+    display: block;
+    text-align: center;
+    padding: 12px 0;
+    background: var(--field-bg);
+    border: 1px solid var(--field-border);
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .choice input:checked + span {
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: var(--navy-900);
+  }
+
+  .conditional {
+    display: none;
+    margin-top: -8px;
+    padding: 18px;
+    border-left: 3px solid var(--cyan);
+    background: rgba(43, 188, 212, 0.06);
+    border-radius: 0 10px 10px 0;
+  }
+  .conditional.open { display: block; }
+
+  /* File input */
+  input[type="file"] {
+    position: absolute;
+    opacity: 0;
+    width: 0.1px;
+    height: 0.1px;
+  }
+  .file-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: var(--field-bg);
+    border: 1px dashed var(--field-border);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .file-label:hover { border-color: var(--cyan); }
+  .file-label svg { flex-shrink: 0; }
+  .file-label .file-text { font-size: 0.95rem; color: var(--ink-soft); }
+  .file-label .file-text strong { color: var(--white); }
+  .file-hint {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: var(--ink-faint);
+  }
+
+  .submit-btn {
+    display: block;
+    width: 100%;
+    margin-top: 36px;
+    padding: 17px;
+    background: var(--cyan);
+    color: var(--navy-900);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+  }
+  .submit-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .submit-btn:disabled { opacity: 0.6; cursor: wait; transform: none; }
+
+  .privacy {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+  }
+
+  /* ===== Thank-you ===== */
+  #obrigado { display: none; text-align: center; padding-top: 40px; }
+  #obrigado .check {
+    width: 72px; height: 72px;
+    margin: 0 auto 28px;
+    border-radius: 50%;
+    background: rgba(43, 188, 212, 0.15);
+    border: 2px solid var(--cyan);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #obrigado h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.4rem, 5vw, 1.8rem);
+    margin-bottom: 14px;
+  }
+  #obrigado p { color: var(--ink-soft); max-width: 440px; margin: 0 auto; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="logo">
+    <span class="wordmark">BUZZ</span><span class="fly">FLY</span>
+    <svg class="brush" viewBox="0 0 300 14" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M4 9 C 60 3, 150 2, 296 6 C 200 8, 90 10, 10 11 Z" fill="#2bbcd4"/>
+    </svg>
+  </div>
+
+  <!-- ===== Formulário ===== -->
+  <div id="formulario">
+    <p class="eyebrow">Estamos contratando</p>
+    <h1>Bolsista de Treinamento Técnico II<br>PIPE/FAPESP</h1>
+
+    <div class="desc">
+      <p>A Buzz Fly é uma empresa brasileira de biotecnologia especializada na produção de ingredientes à base de insetos, com foco na mosca soldado negra (BSF - <em>Hermetia illucens</em>), atuando nos mercados de nutrição animal e vegetal dentro de uma cadeia 100% circular e sustentável.</p>
+      <p>Buscamos bolsista de Treinamento Técnico II (TT-2) para atuar em projeto de pesquisa PIPE/FAPESP, com atividades práticas em nossa unidade de produção e laboratório, apoiando rotinas de criação da BSF, bioconversão, coleta de dados e controle de qualidade, com acompanhamento e capacitação da equipe técnica.</p>
+    </div>
+
+    <div class="reqs">
+      <strong>Requisitos:</strong>
+      <ul>
+        <li>Estar cursando o último ano do Ensino Médio Técnico, ou ser egresso(a) do referido nível</li>
+        <li>Disponibilidade mínima de 20 horas semanais</li>
+        <li>Interesse em biotecnologia, produção e pesquisa aplicada</li>
+      </ul>
+    </div>
+
+    <form id="form-vaga">
+
+      <div class="field">
+        <label class="q" for="nome">Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" name="Nome" placeholder="Seu nome completo" required>
+      </div>
+
+      <div class="field">
+        <label class="q" for="cidade">Cidade onde reside <span class="req">*</span></label>
+        <input type="text" id="cidade" name="Cidade onde reside" placeholder="Ex.: São Paulo - SP" required>
+      </div>
+
+      <div class="field">
+        <label class="q" for="bairro">Bairro <span class="req">*</span></label>
+        <input type="text" id="bairro" name="Bairro" placeholder="Seu bairro" required>
+      </div>
+
+      <div class="field">
+        <label class="q">Está cursando o último ano do Ensino Médio Técnico? <span class="req">*</span></label>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="Cursando último ano do Ensino Médio Técnico" value="Sim" required onchange="toggleEgresso(false)">
+            <span>Sim</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="Cursando último ano do Ensino Médio Técnico" value="Não" onchange="toggleEgresso(true)">
+            <span>Não</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field conditional" id="bloco-egresso">
+        <label class="q">É egresso(a) do Ensino Médio Técnico? <span class="req">*</span></label>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="Egresso do Ensino Médio Técnico" value="Sim" id="egresso-sim">
+            <span>Sim</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="Egresso do Ensino Médio Técnico" value="Não" id="egresso-nao">
+            <span>Não</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q">Possui no mínimo 20 horas semanais para dedicação? <span class="req">*</span></label>
+        <div class="choices">
+          <label class="choice">
+            <input type="radio" name="Disponibilidade mínima de 20h semanais" value="Sim" required>
+            <span>Sim</span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="Disponibilidade mínima de 20h semanais" value="Não">
+            <span>Não</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="q" for="pretensao">Pretensão salarial <span class="req">*</span></label>
+        <input type="text" id="pretensao" name="Pretensão salarial" placeholder="Ex.: R$ 1.500,00" required>
+      </div>
+
+      <div class="field">
+        <label class="q" for="cv">Currículo (CV) <span class="req">*</span></label>
+        <input type="file" id="cv" name="attachment" accept=".pdf,.doc,.docx" required onchange="showFileName(this)">
+        <label class="file-label" for="cv">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2bbcd4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="file-text" id="file-text"><strong>Clique para anexar</strong> ou arraste seu currículo aqui</span>
+        </label>
+        <p class="file-hint">Formatos aceitos: PDF, DOC ou DOCX. Tamanho máximo: 5 MB.</p>
+      </div>
+
+      <button type="submit" class="submit-btn" id="btn-enviar">Submeter para vaga</button>
+      <p class="privacy">Seus dados serão utilizados exclusivamente para este processo seletivo.</p>
+    </form>
+  </div>
+
+  <!-- ===== Página pós-envio ===== -->
+  <div id="obrigado">
+    <div class="check">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#2bbcd4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h2>Obrigado pelo interesse!</h2>
+    <p>Sua candidatura foi enviada com sucesso. Caso você seja selecionado(a), o time da Buzz entrará em contato.</p>
+  </div>
+
+</div>
+
+<script>
+  // >>> COLE AQUI a URL do seu Web App do Google Apps Script (termina em /exec) <<<
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbytsJp5Aa4FpeN1r4OKJdDYKviYGJurR6BuQ_Wen58cEBdjhaU3nU1CHI5T01NmG3WaMg/exec';
+
+  // Pergunta condicional: só aparece (e vira obrigatória) se respondeu "Não"
+  function toggleEgresso(mostrar) {
+    var bloco = document.getElementById('bloco-egresso');
+    var sim = document.getElementById('egresso-sim');
+    var nao = document.getElementById('egresso-nao');
+    if (mostrar) {
+      bloco.classList.add('open');
+      sim.required = true;
+    } else {
+      bloco.classList.remove('open');
+      sim.required = false;
+      sim.checked = false;
+      nao.checked = false;
+    }
+  }
+
+  // Nome do arquivo anexado
+  function showFileName(input) {
+    if (input.files && input.files[0]) {
+      document.getElementById('file-text').innerHTML =
+        '<strong>' + input.files[0].name + '</strong> anexado. Clique para trocar.';
+    }
+  }
+
+  // Envio: converte o CV em base64 e manda tudo para o Apps Script
+  document.getElementById('form-vaga').addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var btn = document.getElementById('btn-enviar');
+    var arquivo = document.getElementById('cv').files[0];
+
+    if (arquivo && arquivo.size > 5 * 1024 * 1024) {
+      alert('O arquivo do currículo excede 5 MB. Anexe uma versão menor.');
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    function pegar(nome) {
+      var el = document.querySelector('[name="' + nome + '"]:checked') ||
+               document.querySelector('[name="' + nome + '"]');
+      return el ? el.value : '';
+    }
+
+    var leitor = new FileReader();
+    leitor.onload = function () {
+      var payload = {
+        nome: pegar('Nome'),
+        cidade: pegar('Cidade onde reside'),
+        bairro: pegar('Bairro'),
+        cursandoUltimoAno: pegar('Cursando último ano do Ensino Médio Técnico'),
+        egresso: pegar('Egresso do Ensino Médio Técnico') || 'N/A',
+        disponibilidade20h: pegar('Disponibilidade mínima de 20h semanais'),
+        pretensaoSalarial: pegar('Pretensão salarial'),
+        cvNome: arquivo.name,
+        cvTipo: arquivo.type || 'application/octet-stream',
+        cvBase64: leitor.result.split(',')[1]
+      };
+
+      fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: JSON.stringify(payload)
+      }).then(function () {
+        document.getElementById('formulario').style.display = 'none';
+        document.getElementById('obrigado').style.display = 'block';
+        window.scrollTo(0, 0);
+      }).catch(function () {
+        alert('Não foi possível enviar. Verifique sua conexão e tente novamente.');
+        btn.disabled = false;
+        btn.textContent = 'Submeter para vaga';
+      });
+    };
+    leitor.readAsDataURL(arquivo);
+  });
+</script>
+</body>
+</html>
